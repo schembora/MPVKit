@@ -301,8 +301,11 @@ let package = Package(
 
         .binaryTarget(
             name: "Libmpv",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.0.0/Libmpv.xcframework.zip",
-            checksum: "c381ceb4c1504efac12da95293e56585bbeb691634aa64e3a729f517169933ba"
+            // Built from this fork: carries the MoltenVK context resize fix.
+            // Every other target is untouched by that patch and still resolves
+            // to upstream mpvkit/MPVKit.
+            url: "https://github.com/schembora/MPVKit/releases/download/1.0.0-resize.1/Libmpv.xcframework.zip",
+            checksum: "955dca40c272e2e161489d4d85a71e04212973b3679f1bd518e8ed1608964395"
         ),
         //AUTO_GENERATE_TARGETS_END//
     ]
